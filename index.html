@@ -1062,7 +1062,15 @@ nav{
     <li><a href="#final">Ending</a></li>
   </ul>
   <div style="display:flex;gap:12px;align-items:center;">
-    <div id="bgMusicBtn" onclick="toggleMute()" title="Grow Old With You - Violin" style="display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--glass-border);border-radius:50px;padding:6px 14px 6px 10px;cursor:pointer;transition:all 0.2s;font-family:'Nunito',sans-serif;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='var(--glass)'"><span id="muteBtn" style="font-size:1rem;line-height:1;">&#x1F3B5;</span><span style="font-size:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:0.5px;white-space:nowrap;">BG MUSIC</span>🔇</div>
+        <div id="bgMusicBtn" onclick="toggleMute()" title="Background Music" style="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(233,130,154,0.15),rgba(180,143,216,0.15));border:1.5px solid rgba(255,182,193,0.45);border-radius:50px;padding:7px 16px 7px 12px;cursor:pointer;transition:all 0.25s;font-family:'Nunito',sans-serif;box-shadow:0 2px 12px rgba(233,130,154,0.12);" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+      <svg id="speakerIcon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" fill="#E9829A"/>
+        <path id="speaker-wave1" d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="#E9829A" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path id="speaker-wave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="#D8B4F8" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path id="speaker-muted" d="M23 9l-6 6M17 9l6 6" stroke="#E9829A" stroke-width="2" stroke-linecap="round" style="display:none"/>
+      </svg>
+      <span style="font-size:0.68rem;color:var(--deep-pink);letter-spacing:0.8px;font-weight:700;white-space:nowrap;">BG MUSIC</span>
+    </div>
     <div class="hamburger" onclick="openMobileNav()">☰</div>
   </div>
 </nav>
@@ -1244,35 +1252,44 @@ nav{
   </div>
 </div>
 
-<!-- ==================== PLAYLIST ==================== -->
+<!-- ==================== PLAYLIST ====================  -->
 <section id="playlist">
   <div class="container">
-    <h2 class="section-title scroll-reveal">Our Playlist</h2>
+    <h2 class="section-title scroll-reveal">🎵 Our Playlist</h2>
     <p class="section-subtitle scroll-reveal">Songs that remind me of you</p>
-    <div class="scroll-reveal" style="max-width:700px;margin:0 auto;">
-      <div id="song-tabs" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;">
-        <button class="song-tab active" onclick="switchSong(0)">Mundo</button>
-        <button class="song-tab" onclick="switchSong(1)">Naiilang</button>
-        <button class="song-tab" onclick="switchSong(2)">Happiness</button>
-        <button class="song-tab" onclick="switchSong(3)">Kabisado</button>
-      </div>
-      <div id="player-area" style="border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:32px 24px;text-align:center;">
-        <div id="player-placeholder" style="color:rgba(255,255,255,0.4);">
-          <div style="font-size:3rem;margin-bottom:12px;">🎧</div>
-          <div style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:rgba(255,182,193,0.7);">No song uploaded yet</div>
-          <div style="font-size:0.8rem;margin-top:8px;letter-spacing:1px;">Admin can upload MP3s below</div>
-        </div>
-        <div id="player-active" style="display:none;">
-          <div id="player-song-name" style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--pink);margin-bottom:4px;"></div>
-          <div id="player-song-artist" style="font-size:0.85rem;color:rgba(255,255,255,0.4);letter-spacing:1px;margin-bottom:20px;"></div>
-          <audio id="playlist-audio" style="width:100%;accent-color:#E9829A;" controls></audio>
+    <div class="player-wrapper scroll-reveal">
+      <div class="vinyl-area">
+        <div class="vinyl" id="vinyl-disc"></div>
+        <div class="now-playing">
+          <div class="np-label">NOW PLAYING</div>
+          <div class="np-song" id="player-song-name">Select a song</div>
+          <div class="np-artist" id="player-song-artist">♪</div>
+          <div class="progress-bar" id="progress-bar" style="cursor:pointer;">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:4px;">
+            <span id="time-current">0:00</span>
+            <span id="time-total">0:00</span>
+          </div>
         </div>
       </div>
-      <div style="text-align:center;margin-top:16px;">
-        <span id="current-song-label" style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink);">Mundo - IV of Spades</span>
+      <div class="player-controls">
+        <button class="ctrl-btn" id="btn-prev" title="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="play-pause-btn" title="Play / Pause"
+          style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#E9829A,#B48FD8);box-shadow:0 0 28px rgba(233,130,154,0.55);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.18s,box-shadow 0.18s;">
+          <svg id="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg id="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="white" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-next" title="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z"/></svg>
+        </button>
       </div>
+      <div class="song-list" id="song-list-items"></div>
+      <audio id="playlist-audio" preload="auto" style="display:none;"></audio>
     </div>
-    <div style="text-align:center;margin-top:48px;">
+    <div style="text-align:center;margin-top:40px;">
       <button onclick="openAdminPanel()" style="background:none;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.2);font-size:0.7rem;letter-spacing:2px;padding:6px 16px;border-radius:20px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.5)';this.style.borderColor='rgba(255,255,255,0.3)'" onmouseout="this.style.color='rgba(255,255,255,0.2)';this.style.borderColor='rgba(255,255,255,0.1)'">ADMIN</button>
     </div>
   </div>
@@ -1522,7 +1539,9 @@ function enterStory(){
   startCounter();
   initStarCanvas();
   setTimeout(()=>{
-    bgMusic.play().then(()=>setBgPlayingUI(true)).catch(()=>{});
+    if(bgMusic.src && bgMusic.src !== window.location.href) {
+      bgMusic.play().then(()=>setBgPlayingUI(true)).catch(()=>{});
+    }
   },500);
 }
 
@@ -1747,135 +1766,377 @@ document.getElementById('letter-modal').addEventListener('click',e=>{
   if(e.target===document.getElementById('letter-modal'))closeLetter();
 });
 
-/* ---- PLAYLIST / MP3 UPLOAD ---- */
-const songMeta=[
-  {name:'Mundo',artist:'IV of Spades'},
-  {name:'Naiilang',artist:'Le John'},
-  {name:'Happiness',artist:'Rex Orange County'},
-  {name:'Kabisado',artist:'IV of Spades'},
+/* ---- PLAYLIST ---- */
+var songs = [
+  {name:'Mundo', artist:'IV of Spades', file:'Mundo.mp3'},
+  {name:'Kabisado', artist:'IV of Spades', file:'IV_OF_SPADES_-_Kabisado__Official_Lyric_Video_.mp3'},
+  {name:'Happiness', artist:'Rex Orange County', file:'Rex_Orange_County_-_Happiness__Official_Audio_.mp3'},
+  {name:'Naiilang', artist:'Le John', file:'Le_John_-_Naiilang__Official_Lyric_Video_.mp3'},
 ];
-const ADMIN_PASSWORD='vreen365';
-const songObjectURLs={};
-let currentSongIdx=0;
-function switchSong(i){
-  currentSongIdx=i;
-  document.querySelectorAll('.song-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
-  document.getElementById('current-song-label').textContent=songMeta[i].name+' - '+songMeta[i].artist;
-  const audio=document.getElementById('playlist-audio');
-  const placeholder=document.getElementById('player-placeholder');
-  const active=document.getElementById('player-active');
-  if(songObjectURLs[i]){
-    audio.src=songObjectURLs[i];
-    document.getElementById('player-song-name').textContent=songMeta[i].name;
-    document.getElementById('player-song-artist').textContent=songMeta[i].artist;
-    placeholder.style.display='none';
-    active.style.display='block';
-  }else{
-    audio.src='';
-    active.style.display='none';
-    placeholder.style.display='block';
+var currentIdx = 0;
+var ADMIN_PASSWORD = 'vreen365';
+var songObjectURLs = {};
+var pAudio, pPlayBtn, pPrevBtn, pNextBtn, pBar;
+
+function initPlayer() {
+  pAudio   = document.getElementById('playlist-audio');
+  pPlayBtn = document.getElementById('play-pause-btn');
+  pPrevBtn = document.getElementById('btn-prev');
+  pNextBtn = document.getElementById('btn-next');
+  pBar     = document.getElementById('progress-bar');
+
+  buildSongList();
+  loadSong(0);
+
+  pPlayBtn.onclick = function() {
+    if (!pAudio.src || pAudio.src === window.location.href) return;
+    if (pAudio.paused) {
+      pAudio.play().catch(function(e){ console.warn('play error:', e); });
+    } else {
+      pAudio.pause();
+    }
+  };
+
+  pPrevBtn.onclick = function() {
+    var i = (currentIdx - 1 + songs.length) % songs.length;
+    loadSong(i);
+    pAudio.play().catch(function(e){ console.warn('prev play error:', e); });
+  };
+
+  pNextBtn.onclick = function() {
+    var i = (currentIdx + 1) % songs.length;
+    loadSong(i);
+    pAudio.play().catch(function(e){ console.warn('next play error:', e); });
+  };
+
+  pAudio.addEventListener('play', function() {
+    setPlayingUI(true);
+    var bg = document.getElementById('bg-music');
+    if (bg && !bg.paused) { bg.pause(); setBgPlayingUI(false); }
+  });
+
+  pAudio.addEventListener('pause', function() {
+    setPlayingUI(false);
+    var bg = document.getElementById('bg-music');
+    if (bg && bg.paused) { bg.play().then(function(){setBgPlayingUI(true);}).catch(function(){}); }
+  });
+
+  pAudio.addEventListener('ended', function() {
+    var i = (currentIdx + 1) % songs.length;
+    loadSong(i);
+    pAudio.play().catch(function(e){ console.warn('ended play error:', e); });
+  });
+
+  pAudio.addEventListener('error', function() {
+    setPlayingUI(false);
+    document.getElementById('player-song-artist').textContent = '⚠️ Upload MP3 via Admin panel';
+  });
+
+  pAudio.addEventListener('timeupdate', function() {
+    if (!pAudio.duration) return;
+    var pct = (pAudio.currentTime / pAudio.duration) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('time-current').textContent = fmtTime(pAudio.currentTime);
+    document.getElementById('time-total').textContent = fmtTime(pAudio.duration);
+  });
+
+  pBar.onclick = function(e) {
+    if (!pAudio.duration) return;
+    var rect = pBar.getBoundingClientRect();
+    pAudio.currentTime = ((e.clientX - rect.left) / rect.width) * pAudio.duration;
+  };
+}
+
+function buildSongList() {
+  var list = document.getElementById('song-list-items');
+  list.innerHTML = '';
+  songs.forEach(function(s, i) {
+    var div = document.createElement('div');
+    div.className = 'song-item' + (i === 0 ? ' active' : '');
+    div.id = 'sitem-' + i;
+    div.innerHTML =
+      '<span class="song-num" id="snum-' + i + '">' + (i === 0 ? '&#9658;' : (i + 1)) + '</span>' +
+      '<div class="song-info"><div class="song-name">' + s.name + '</div><div class="song-artist">' + s.artist + '</div></div>' +
+      '<span style="font-size:0.8rem;color:rgba(255,255,255,0.3);">&#9835;</span>';
+    (function(idx){ div.onclick = function() { loadSong(idx); pAudio.play().catch(function(){}); }; })(i);
+    list.appendChild(div);
+  });
+}
+
+function loadSong(i) {
+  currentIdx = i;
+  var src = songObjectURLs[i] ? songObjectURLs[i] : songs[i].file;
+  pAudio.src = src;
+  pAudio.load();
+  document.getElementById('player-song-name').textContent = songs[i].name;
+  document.getElementById('player-song-artist').textContent = songs[i].artist;
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('time-current').textContent = '0:00';
+  document.getElementById('time-total').textContent = '0:00';
+  songs.forEach(function(_, j) {
+    var item = document.getElementById('sitem-' + j);
+    var num  = document.getElementById('snum-' + j);
+    if (item) item.className = 'song-item' + (j === i ? ' active' : '');
+    if (num)  num.innerHTML  = (j === i) ? '&#9658;' : (j + 1);
+  });
+}
+
+function setPlayingUI(playing) {
+  document.getElementById('play-icon').style.display  = playing ? 'none' : '';
+  document.getElementById('pause-icon').style.display = playing ? '' : 'none';
+  var v = document.getElementById('vinyl-disc');
+  if (v) { if (playing) v.classList.add('playing'); else v.classList.remove('playing'); }
+}
+
+function fmtTime(s) {
+  var m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+/* ====================================================
+   PERSISTENT CLOUD STORAGE FOR MUSIC
+   Uses IndexedDB locally + window.storage (artifact API)
+   for cross-device persistence.
+   ==================================================== */
+
+var STORAGE_KEYS = {
+  bg: 'music_bg',
+  song0: 'music_song_0',
+  song1: 'music_song_1',
+  song2: 'music_song_2',
+  song3: 'music_song_3',
+};
+
+/* ── IndexedDB helpers (large file cache) ── */
+var DB_NAME = 'anniversary_music', DB_VERSION = 1, DB_STORE = 'files';
+function openDB(cb) {
+  var req = indexedDB.open(DB_NAME, DB_VERSION);
+  req.onupgradeneeded = function(e){ e.target.result.createObjectStore(DB_STORE); };
+  req.onsuccess = function(e){ cb(null, e.target.result); };
+  req.onerror = function(){ cb('idb error'); };
+}
+function dbGet(key, cb) {
+  openDB(function(err, db){
+    if(err) return cb(null);
+    var tx = db.transaction(DB_STORE,'readonly');
+    var r = tx.objectStore(DB_STORE).get(key);
+    r.onsuccess = function(){ cb(r.result||null); };
+    r.onerror = function(){ cb(null); };
+  });
+}
+function dbSet(key, val, cb) {
+  openDB(function(err, db){
+    if(err) return cb && cb();
+    var tx = db.transaction(DB_STORE,'readwrite');
+    tx.objectStore(DB_STORE).put(val, key);
+    tx.oncomplete = function(){ cb && cb(); };
+  });
+}
+
+/* ── window.storage helpers (artifact cloud storage) ── */
+async function cloudGet(key) {
+  try {
+    var r = await window.storage.get(key, true); // shared=true → same for all users
+    return r ? r.value : null;
+  } catch(e){ return null; }
+}
+async function cloudSet(key, val) {
+  try { await window.storage.set(key, val, true); } catch(e){}
+}
+
+/* ── Convert File → base64 data URL ── */
+function fileToDataURL(file, cb) {
+  var fr = new FileReader();
+  fr.onload = function(){ cb(fr.result); };
+  fr.readAsDataURL(file);
+}
+
+/* ── Apply a data-URL to an <audio> element ── */
+function applyAudioSrc(audioEl, dataURL) {
+  audioEl.src = dataURL;
+  audioEl.load();
+}
+
+/* ── On page load: restore saved music from IndexedDB (fast) or cloud (fallback) ── */
+async function restoreMusic() {
+  // Background music
+  dbGet('bg', async function(local){
+    if(local) {
+      applyAudioSrc(bgMusic, local);
+      updateBgStatus(true);
+    } else {
+      var cloud = await cloudGet(STORAGE_KEYS.bg);
+      if(cloud) {
+        applyAudioSrc(bgMusic, cloud);
+        dbSet('bg', cloud);
+        updateBgStatus(true);
+      }
+    }
+  });
+
+  // Playlist songs
+  for(var i=0;i<songs.length;i++){
+    (function(idx){
+      dbGet('song_'+idx, async function(local){
+        if(local) {
+          songObjectURLs[idx] = local;
+          if(idx===currentIdx){ applyAudioSrc(pAudio||document.getElementById('playlist-audio'), local); }
+          refreshAdminSongStatus(idx, true);
+        } else {
+          var cloud = await cloudGet(STORAGE_KEYS['song'+idx]);
+          if(cloud) {
+            songObjectURLs[idx] = cloud;
+            dbSet('song_'+idx, cloud);
+            if(idx===currentIdx){ applyAudioSrc(pAudio||document.getElementById('playlist-audio'), cloud); }
+            refreshAdminSongStatus(idx, true);
+          }
+        }
+      });
+    })(i);
   }
 }
-window.addEventListener('load',()=>switchSong(0));
-let adminUnlocked=false;
-function openAdminPanel(){
-  document.getElementById('admin-overlay').style.display='flex';
-  if(adminUnlocked){showAdminEditor();}
-  else{
-    document.getElementById('admin-login').style.display='block';
-    document.getElementById('admin-editor').style.display='none';
-    document.getElementById('admin-pass').value='';
-    document.getElementById('admin-pass-error').style.display='none';
-    setTimeout(()=>document.getElementById('admin-pass').focus(),100);
+
+function updateBgStatus(loaded) {
+  var el = document.getElementById('bg-music-status');
+  if(el){ el.textContent = loaded ? '✓ Saved' : 'No file yet'; el.style.color = loaded ? '#a8e6a3' : 'rgba(255,255,255,0.25)'; }
+}
+function refreshAdminSongStatus(idx, loaded) {
+  var el = document.getElementById('asong-status-'+idx);
+  if(el){ el.textContent = loaded ? '✓ Saved' : 'No file'; el.style.color = loaded ? '#a8e6a3' : 'rgba(255,255,255,0.3)'; }
+}
+
+/* ====================================================
+   ADMIN PANEL
+   ==================================================== */
+var adminUnlocked = false;
+
+function openAdminPanel() {
+  var ov = document.getElementById('admin-overlay');
+  ov.style.display = 'flex';
+  // Reset to login view if not yet unlocked
+  document.getElementById('admin-login').style.display = adminUnlocked ? 'none' : 'block';
+  document.getElementById('admin-editor').style.display = adminUnlocked ? 'block' : 'none';
+  if(adminUnlocked) { buildAdminFields(); syncBgVolumeSlider(); }
+}
+
+function closeAdminPanel() {
+  document.getElementById('admin-overlay').style.display = 'none';
+  document.getElementById('admin-pass').value = '';
+  document.getElementById('admin-pass-error').style.display = 'none';
+}
+
+function checkAdminPass() {
+  var pass = document.getElementById('admin-pass').value;
+  if(pass === ADMIN_PASSWORD) {
+    adminUnlocked = true;
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-editor').style.display = 'block';
+    document.getElementById('admin-pass-error').style.display = 'none';
+    buildAdminFields();
+    syncBgVolumeSlider();
+  } else {
+    document.getElementById('admin-pass-error').style.display = 'block';
+    document.getElementById('admin-pass').value = '';
   }
 }
-function closeAdminPanel(){document.getElementById('admin-overlay').style.display='none';}
-document.getElementById('admin-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('admin-overlay'))closeAdminPanel();});
-function checkAdminPass(){
-  if(document.getElementById('admin-pass').value===ADMIN_PASSWORD){
-    adminUnlocked=true;
-    document.getElementById('admin-pass-error').style.display='none';
-    showAdminEditor();
-  }else{
-    document.getElementById('admin-pass-error').style.display='block';
-    document.getElementById('admin-pass').value='';
-    document.getElementById('admin-pass').focus();
-  }
-}
-function showAdminEditor(){
-  document.getElementById('admin-login').style.display='none';
-  document.getElementById('admin-editor').style.display='block';
-  document.getElementById('save-confirm').style.display='none';
-  syncBgVolumeSlider();
-  const container=document.getElementById('admin-fields');
-  container.innerHTML='';
-  songMeta.forEach((song,i)=>{
-    const loaded=songObjectURLs[i]
-      ?'<span style="color:#a8e6a3;font-size:0.75rem;margin-left:8px;">Loaded</span>'
-      :'<span style="color:rgba(255,255,255,0.25);font-size:0.75rem;margin-left:8px;">No file yet</span>';
-    const div=document.createElement('div');
-    div.style.cssText='margin-bottom:16px;padding:16px;border-radius:12px;border:1px solid rgba(255,182,193,0.15);background:rgba(255,255,255,0.03);';
-    div.innerHTML=
-      '<div style="display:flex;align-items:center;margin-bottom:10px;">'
-        +'<span style="font-size:0.8rem;color:rgba(255,182,193,0.8);font-family:Nunito,sans-serif;font-weight:700;">'+song.name+' - '+song.artist+'</span>'
-        +loaded
-      +'</div>'
-      +'<label style="display:block;width:100%;padding:10px 16px;border-radius:10px;border:1px dashed rgba(255,182,193,0.3);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);font-family:Nunito,sans-serif;font-size:0.82rem;cursor:pointer;text-align:center;box-sizing:border-box;">'
-        +'Choose MP3 file'
-        +'<input type="file" accept="audio/mp3,audio/mpeg" style="display:none;" onchange="loadSongFile('+i+',this)">'
-      +'</label>';
+
+function buildAdminFields() {
+  var container = document.getElementById('admin-fields');
+  container.innerHTML = '';
+  songs.forEach(function(s, i){
+    var saved = !!songObjectURLs[i];
+    var div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:16px;padding:16px;border-radius:14px;border:1px solid rgba(255,182,193,0.18);background:rgba(255,255,255,0.04);';
+    div.innerHTML =
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
+        '<span style="font-size:1.1rem;">🎵</span>' +
+        '<div style="flex:1;">' +
+          '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85);font-family:Nunito,sans-serif;font-weight:700;">' + s.name + '</div>' +
+          '<div style="font-size:0.72rem;color:rgba(255,255,255,0.35);font-family:Nunito,sans-serif;">' + s.artist + '</div>' +
+        '</div>' +
+        '<span id="asong-status-' + i + '" style="font-size:0.72rem;font-family:Nunito,sans-serif;color:' + (saved?'#a8e6a3':'rgba(255,255,255,0.3)') + ';">' + (saved?'✓ Saved':'No file') + '</span>' +
+      '</div>' +
+      '<label style="display:block;width:100%;padding:10px 14px;border-radius:10px;border:1px dashed rgba(255,182,193,0.3);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);font-family:Nunito,sans-serif;font-size:0.8rem;cursor:pointer;text-align:center;box-sizing:border-box;">' +
+        '🎧 ' + (saved ? 'Replace MP3' : 'Choose MP3') +
+        '<input type="file" accept="audio/mp3,audio/mpeg,audio/*" style="display:none;" data-idx="' + i + '" onchange="handleSongUpload(this)">' +
+      '</label>' +
+      '<div id="asong-confirm-' + i + '" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(168,230,163,0.1);border:1px solid rgba(168,230,163,0.2);font-size:0.78rem;color:#a8e6a3;font-family:Nunito,sans-serif;text-align:center;"></div>';
     container.appendChild(div);
   });
 }
-function loadSongFile(i,input){
-  const file=input.files[0];
-  if(!file)return;
-  if(songObjectURLs[i])URL.revokeObjectURL(songObjectURLs[i]);
-  songObjectURLs[i]=URL.createObjectURL(file);
-  const cfm=document.getElementById('save-confirm');
-  cfm.textContent='Loaded: '+songMeta[i].name;
-  cfm.style.display='block';
-  setTimeout(()=>cfm.style.display='none',3000);
-  if(currentSongIdx===i)switchSong(i);
-  showAdminEditor();
+
+function handleSongUpload(input) {
+  var idx = parseInt(input.getAttribute('data-idx'));
+  var file = input.files[0];
+  if(!file) return;
+
+  var cfm = document.getElementById('asong-confirm-'+idx);
+  var status = document.getElementById('asong-status-'+idx);
+  if(cfm){ cfm.style.display='block'; cfm.textContent='⏳ Saving '+file.name+'…'; }
+  if(status){ status.textContent='Saving…'; status.style.color='rgba(255,215,0,0.7)'; }
+
+  fileToDataURL(file, async function(dataURL){
+    songObjectURLs[idx] = dataURL;
+    // Save locally
+    dbSet('song_'+idx, dataURL);
+    // Save to cloud (shared across all devices)
+    await cloudSet(STORAGE_KEYS['song'+idx], dataURL);
+
+    // If this is the current song, reload it
+    if(idx === currentIdx && pAudio) {
+      applyAudioSrc(pAudio, dataURL);
+    }
+
+    // Update UI
+    if(cfm){ cfm.textContent='✅ '+file.name+' saved!'; setTimeout(function(){cfm.style.display='none';},4000); }
+    if(status){ status.textContent='✓ Saved'; status.style.color='#a8e6a3'; }
+    // Rebuild list to show it's ready
+    buildSongList();
+    loadSong(currentIdx);
+  });
 }
-/* ---- ADMIN: BACKGROUND MUSIC UPLOAD ---- */
-let bgMusicObjectURL=null;
-function loadBgMusicFile(input){
-  const file=input.files[0];
-  if(!file)return;
-  if(bgMusicObjectURL)URL.revokeObjectURL(bgMusicObjectURL);
-  bgMusicObjectURL=URL.createObjectURL(file);
-  const wasPaused=bgMusic.paused;
-  bgMusic.src=bgMusicObjectURL;
-  bgMusic.load();
-  if(!wasPaused){bgMusic.play().catch(()=>{});}
-  const status=document.getElementById('bg-music-status');
-  if(status){status.textContent='✓ Loaded';status.style.color='#a8e6a3';}
-  const cfm=document.getElementById('bg-music-confirm');
-  if(cfm){cfm.textContent='🎵 Background music loaded: '+file.name;cfm.style.display='block';}
-  const label=document.getElementById('bg-music-label');
-  if(label){label.style.borderColor='rgba(168,230,163,0.5)';label.style.color='rgba(255,255,255,0.7)';}
-  setTimeout(()=>{if(cfm)cfm.style.display='none';},4000);
+
+/* ── Background music upload ── */
+function loadBgMusicFile(input) {
+  var file = input.files[0];
+  if(!file) return;
+
+  var cfm = document.getElementById('bg-music-confirm');
+  var status = document.getElementById('bg-music-status');
+  if(cfm){ cfm.style.display='block'; cfm.textContent='⏳ Saving '+file.name+'…'; }
+  if(status){ status.textContent='Saving…'; status.style.color='rgba(255,215,0,0.7)'; }
+
+  fileToDataURL(file, async function(dataURL){
+    // Apply immediately
+    var wasPaused = bgMusic.paused;
+    applyAudioSrc(bgMusic, dataURL);
+    if(!wasPaused){ bgMusic.play().catch(function(){}); }
+
+    // Save locally
+    dbSet('bg', dataURL);
+    // Save to cloud
+    await cloudSet(STORAGE_KEYS.bg, dataURL);
+
+    if(cfm){ cfm.textContent='✅ '+file.name+' saved for everyone!'; setTimeout(function(){cfm.style.display='none';},5000); }
+    updateBgStatus(true);
+    var label = document.getElementById('bg-music-label');
+    if(label){ label.style.borderColor='rgba(168,230,163,0.5)'; }
+  });
 }
-function setBgVolume(val){
-  bgMusic.volume=val/100;
-  const disp=document.getElementById('bg-volume-display');
-  if(disp)disp.textContent=val+'%';
+
+function setBgVolume(val) {
+  bgMusic.volume = val/100;
+  var disp = document.getElementById('bg-volume-display');
+  if(disp) disp.textContent = val+'%';
 }
-function syncBgVolumeSlider(){
-  const slider=document.getElementById('bg-volume-slider');
-  const disp=document.getElementById('bg-volume-display');
-  if(slider){const v=Math.round(bgMusic.volume*100);slider.value=v;if(disp)disp.textContent=v+'%';}
-  const status=document.getElementById('bg-music-status');
-  if(status&&bgMusicObjectURL){status.textContent='✓ Loaded';status.style.color='#a8e6a3';}
+function syncBgVolumeSlider() {
+  var slider = document.getElementById('bg-volume-slider');
+  var disp = document.getElementById('bg-volume-display');
+  if(slider){ var v=Math.round(bgMusic.volume*100); slider.value=v; if(disp) disp.textContent=v+'%'; }
+  updateBgStatus(!!bgMusic.src && bgMusic.src !== window.location.href);
 }
-function adminLogout(){adminUnlocked=false;closeAdminPanel();}
-function seekProgress(e){
-  const rect=e.currentTarget.getBoundingClientRect();
-  playProgress=(e.clientX-rect.left)/rect.width;
-  updateProgress();
-}
+function adminLogout(){ adminUnlocked=false; closeAdminPanel(); }
+
 
 /* ---- MUTE (handled by bg music) ---- */
 
@@ -2022,36 +2283,41 @@ document.getElementById('replayBtn').addEventListener('click', replayStory);
   </div>
 </section>
 
-<!-- Background Music -->
-<audio id="bg-music" loop preload="auto" style="display:none">
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+<!-- Background Music: Ikaw Pa Rin Ang Pipiliin Ko (place MP3 in same folder) -->
+<audio id="bg-music" loop preload="auto" src="Ikaw_Pa_Rin_Ang_Pipiliin_Ko_-_Cup_of_Joe__Violin_Cover.mp3" style="display:none;"></audio>
 <script>
-const bgMusic=document.getElementById('bg-music');
-bgMusic.volume=0.35;
-let bgPlaying=false;
+var bgMusic = document.getElementById('bg-music');
+bgMusic.volume = 0.35;
+var bgPlaying = false;
 
-function setBgPlayingUI(playing){
-  bgPlaying=playing;
-  const icon=document.getElementById('muteBtn');
-  const btn=document.getElementById('bgMusicBtn');
-  if(icon) icon.textContent=playing?'⏸':'🎵';
-  if(btn) btn.style.borderColor=playing?'rgba(255,182,193,0.5)':'var(--glass-border)';
+function setBgPlayingUI(playing) {
+  bgPlaying = playing;
+  var w1 = document.getElementById('speaker-wave1');
+  var w2 = document.getElementById('speaker-wave2');
+  var mx = document.getElementById('speaker-muted');
+  var btn = document.getElementById('bgMusicBtn');
+  if (w1) w1.style.display = playing ? '' : 'none';
+  if (w2) w2.style.display = playing ? '' : 'none';
+  if (mx) mx.style.display = playing ? 'none' : '';
+  if (btn) {
+    btn.style.borderColor = playing ? 'rgba(233,130,154,0.7)' : 'rgba(255,182,193,0.45)';
+    btn.style.boxShadow = playing ? '0 4px 20px rgba(233,130,154,0.4)' : '0 2px 12px rgba(233,130,154,0.12)';
+  }
 }
 
-/* Try autoplay immediately on load (works if browser allows it) */
-window.addEventListener('load',()=>{
-  bgMusic.play().then(()=>setBgPlayingUI(true)).catch(()=>{
-    /* Autoplay blocked — will play when user clicks Enter */
-  });
+window.addEventListener('load', function() {
+  initPlayer();
+  restoreMusic();
+  // bg music autoplay attempt (browsers may block until user gesture)
+  bgMusic.play().then(function() { setBgPlayingUI(true); }).catch(function() {});
 });
 
-function toggleMute(){
-  if(bgPlaying){
+function toggleMute() {
+  if (bgPlaying) {
     bgMusic.pause();
     setBgPlayingUI(false);
-  }else{
-    bgMusic.play().then(()=>setBgPlayingUI(true)).catch(()=>{});
+  } else {
+    bgMusic.play().then(function() { setBgPlayingUI(true); }).catch(function() {});
   }
 }
 </script>
